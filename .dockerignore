@@ -1,0 +1,13 @@
+# Ignore local environment files and secrets
+
+.env
+scraped_tvs.json
+amazon_product_links.csv
+
+# Ignore cache and git
+
+pycache/
+*.pyc
+*.pyo
+.git/
+.gitignore

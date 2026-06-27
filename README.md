@@ -34,6 +34,33 @@ The project is heavily modularized to separate data ingestion, schema validation
 * **retriver.py**: The AI brain. Builds a create\_history\_aware\_retriever combined with a SelfQueryRetriever. Custom PromptTemplate injections ensure the LLM sees exact metadata (prices, links) for grounded answers.  
 * **app.py**: The Streamlit interface. Handles session IDs, renders UI layout, and parses the retrieved LangChain source documents to display visual product cards.
 
+## **☁️ GCP Deployment (Cloud Run)**
+
+The chatbot is containerized and ready to be deployed to Google Cloud Run for a scalable, serverless, public-facing URL.
+
+### **1\. Install Google Cloud SDK (Windows)**
+
+Download and run the [Google Cloud CLI installer for Windows](https://cloud.google.com/sdk/docs/install#windows).
+
+Once installed, open your Command Prompt or PowerShell and initialize it:
+
+gcloud auth login  
+gcloud config set project YOUR\_GCP\_PROJECT\_ID
+
+### **2\. Deploy to Cloud Run**
+
+Run the following command from the root of your project directory. This will automatically build the container and deploy the app.
+
+*(Make sure to replace the placeholder keys with your actual API keys so the cloud environment can access them. This command is formatted as a single line to run perfectly in Windows CMD or PowerShell).*
+
+gcloud run deploy retailrag-chatbot \--source . \--port 8080 \--allow-unauthenticated \--set-env-vars="OPENAI\_API\_KEY=sk-your-openai-api-key,PINECONE\_API\_KEY=your-pinecone-api-key"
+
+### **3\. Access your App**
+
+Once the deployment finishes (usually takes 2-3 minutes), GCP will provide a public URL in the terminal (e.g., https://retailrag-chatbot-xyz.a.run.app). Click the link to use your chatbot live on the web\!
+
+*(Note: The Selenium web scraper should still be run locally to update the Pinecone vector database. The Cloud Run app simply retrieves that data.)*
+
 ## **🚀 Installation & Setup**
 
 ### **1\. Prerequisites**
